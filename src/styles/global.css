@@ -1,0 +1,81 @@
+:root {
+  --pink: #f4a6c6;
+  --baby-pink: #f9c6d9;
+  --lavender: #d8c4f5;
+  --soft-purple: #9b7bd4;
+  --deep-purple: #5b3f8c;
+  --cream: #fff4e0;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fde8f1;
+  font-family: 'Cairo Variable', 'Segoe UI', Tahoma, sans-serif;
+}
+
+canvas {
+  display: block;
+  touch-action: none; /* عشان سحب الصباع يلف الكاميرا مش الصفحة */
+}
+
+
+html,
+body {
+  touch-action: manipulation; /* من غير zoom بالنقر المزدوج */
+  overscroll-behavior: none; /* من غير سحب-لتحديث الصفحة */
+}
+
+/* شاشات صغيرة: نصغّر اللوحات عشان متتراكبش */
+@media (max-width: 600px), (max-height: 520px) {
+  .panel {
+    transform: scale(0.82);
+    transform-origin: top right;
+  }
+  .tracker {
+    transform: scale(0.82);
+    transform-origin: top left;
+  }
+  .compass {
+    transform: scale(0.82);
+    transform-origin: bottom right;
+  }
+}
+
+/* مع أزرار اللمس: نبعد العناصر اللي ممكن تتراكب معاها */
+.touch-ui .compass {
+  bottom: 140px !important;
+}
+.touch-ui .prompt {
+  bottom: 190px !important;
+}
+
+/* احترام إعداد "تقليل الحركة" في الجهاز */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* مساحات آمنة (النوتش وحواف الشاشة في الموبايل) */
+.panel {
+  top: max(16px, env(safe-area-inset-top)) !important;
+  right: max(16px, env(safe-area-inset-right)) !important;
+}
+.tracker {
+  top: max(16px, env(safe-area-inset-top)) !important;
+  left: max(16px, env(safe-area-inset-left)) !important;
+}
